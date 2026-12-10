@@ -154,3 +154,164 @@
         opacity: 0;
     }
 }
+
+
+.gad-punto {
+    position: absolute;
+    top: .1rem;
+    right: .1rem;
+    width: .9rem;
+    height: .9rem;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #c2410c;
+}
+
+.gad-grupo {
+    min-width: 0;
+    margin: 0 0 1.1rem;
+    padding: 0;
+    border: 0;
+}
+
+.gad-grupo legend {
+    margin: 0 0 .5rem;
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+.gad-segmentos {
+    display: grid;
+    gap: .5rem;
+}
+
+.gad-seg-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.gad-seg-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gad-opcion {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.gad-opcion input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.gad-opcion>span {
+    display: flex;
+    min-height: 2.75rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .15rem;
+    padding: .4rem .3rem;
+    border: 1px solid var(--gad-borde);
+    border-radius: .5rem;
+    background: #fff;
+    font-size: .9rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.gad-opcion small {
+    color: var(--gad-suave);
+    font-size: .75rem;
+    font-weight: 500;
+}
+
+.gad-opcion input:checked+span {
+    border-color: var(--gad-azul);
+    background: var(--gad-azul-claro);
+    box-shadow: inset 0 0 0 1px var(--gad-azul);
+    color: #102a43;
+}
+
+.gad-opcion input:focus-visible+span {
+    outline: 3px solid #0b57d0;
+    outline-offset: 2px;
+}
+
+.gad-aa {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.gad-f-atkinson {
+    font-family: "Atkinson Hyperlegible", sans-serif;
+}
+
+.gad-f-opendyslexic {
+    font-family: "OpenDyslexic", sans-serif;
+}
+
+.gad-pie {
+    position: sticky;
+    bottom: 0;
+    padding: .9rem 1rem;
+    border-top: 1px solid #d8e1ea;
+    background: #fff;
+}
+
+.gad-restablecer {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 2px solid var(--gad-azul);
+    border-radius: .5rem;
+    background: #fff;
+    color: var(--gad-azul);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gad-restablecer:hover {
+    background: var(--gad-azul-claro);
+}
+
+@font-face {
+    font-family: "OpenDyslexic";
+    src: url("fuentes/OpenDyslexic-Regular.otf") format("otf");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "OpenDyslexic";
+    src: url("fuentes/OpenDyslexic-Bold.otf") format("otf");
+    font-weight: 700;
+    font-display: swap;
+}
+
+html[data-gad-texto="1"] {
+    font-size: 112.5%;
+}
+
+html[data-gad-texto="2"] {
+    font-size: 125%;
+}
+
+html[data-gad-texto="3"] {
+    font-size: 150%;
+}
+
+html[data-gad-fuente="atkinson"] body> :not(.gad) {
+    font-family: "Atkinson Hyperlegible", sans-serif;
+}
+
+html[data-gad-fuente="opendyslexic"] body> :not(.gad) {
+    font-family: "OpenDyslexic", sans-serif;
+}
+
+html[data-gad-fuente="atkinson"] body> :not(.gad) *,
+html[data-gad-fuente="opendyslexic"] body> :not(.gad) * {
+    font-family: inherit;
+}
