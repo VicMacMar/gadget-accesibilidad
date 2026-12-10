@@ -315,3 +315,138 @@ html[data-gad-fuente="atkinson"] body> :not(.gad) *,
 html[data-gad-fuente="opendyslexic"] body> :not(.gad) * {
     font-family: inherit;
 }
+
+
+.gad-nota {
+    margin: .5rem 0 0;
+    color: var(--gad-suave);
+    font-size: .78rem;
+    text-align: center;
+}
+
+.gad-interruptor {
+    display: flex;
+    width: 100%;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .4rem .2rem;
+    border: 0;
+    border-bottom: 1px solid #d8e1ea;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: .9rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.gad-pista {
+    position: relative;
+    flex: 0 0 2.75rem;
+    width: 2.75rem;
+    height: 1.5rem;
+    border: 2px solid var(--gad-borde);
+    border-radius: 999px;
+    background: #fff;
+}
+
+.gad-pista::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: .15rem;
+    width: .9rem;
+    height: .9rem;
+    border-radius: 50%;
+    background: var(--gad-borde);
+    transform: translateY(-50%);
+}
+
+.gad-interruptor[aria-checked="true"] .gad-pista {
+    border-color: var(--gad-azul);
+    background: var(--gad-azul);
+}
+
+.gad-interruptor[aria-checked="true"] .gad-pista::after {
+    left: 1.45rem;
+    background: #fff;
+}
+
+.gad-guia {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2147482999;
+    width: 100%;
+    height: 2.75rem;
+    margin-top: -1.375rem;
+    border-top: 2px solid #163b5c;
+    border-bottom: 2px solid #163b5c;
+    background: rgba(255, 230, 0, .22);
+    pointer-events: none;
+}
+
+.gad-subtitulo {
+    margin: 0 0 .5rem;
+    padding: 0;
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+html[data-gad-interlineado] main {
+    line-height: 1.8 !important;
+}
+
+html[data-gad-espaciado] main {
+    letter-spacing: .12em !important;
+    word-spacing: .16em !important;
+}
+
+html[data-gad-color="contraste"] main {
+    filter: contrast(1.45);
+}
+
+html[data-gad-color="oscuro"] {
+    background: #0e131a;
+}
+
+html[data-gad-color="oscuro"] main {
+    background: #0e131a;
+    color: #fff;
+}
+
+html[data-gad-color="oscuro"] main a {
+    color: #8ec5ff;
+}
+
+html[data-gad-color="oscuro"] main img,
+html[data-gad-color="oscuro"] main video {
+    filter: none;
+}
+
+html[data-gad-color="grises"] main {
+    filter: grayscale(1);
+}
+
+html[data-gad-enlaces] main a {
+    outline: 1px solid #8a6d00;
+    background: #fff3a3 !important;
+    color: #0a2540 !important;
+    text-decoration: underline !important;
+    text-underline-offset: .2em;
+}
+
+html[data-gad-foco] :focus-visible {
+    outline: 4px solid #ff6a00 !important;
+    outline-offset: 3px !important;
+}
+
+html[data-gad-animaciones] *,
+html[data-gad-animaciones] *::before,
+html[data-gad-animaciones] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
